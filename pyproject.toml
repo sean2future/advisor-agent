@@ -1,0 +1,33 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "restaurant-advisor"
+version = "0.1.0"
+description = "AI-powered restaurant business advisor"
+requires-python = ">=3.12"
+
+dependencies = [
+    "google-genai==3.9.0",
+    "rich==15.0.0",
+    "jupyter_client==8.10.0",
+    "ipykernel==7.4.0",
+    "openai==3.71.0",
+    "python-dotenv==1.2.4"
+]
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+[tool.pyright]
+extraPaths = ["src"]
+typeCheckingMode = "basic"
