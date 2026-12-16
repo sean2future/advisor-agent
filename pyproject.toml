@@ -20,6 +20,9 @@ dependencies = [
 ]
 
 
+[project.scripts]
+advisor_agent = "advisor_agent.main:main"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 

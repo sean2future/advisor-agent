@@ -5,25 +5,29 @@ configure_logging()
 from .llm.generate import send_message
 from .llm.config import MODEL
 
-from rich.console import Console
-from rich.markdown import Markdown
+def main():
+    from rich.console import Console
+    from rich.markdown import Markdown
 
-console = Console()
+    console = Console()
 
-conversation = {}
+    conversation = {}
 
-while True:
-    console.print(f"{MODEL} ", end="", style="#23d18b")
+    while True:
+        console.print(f"{MODEL} ", end="", style="#23d18b")
 
-    user_message = input()
+        user_message = input()
 
-    response = send_message(user_message, conversation)
+        response = send_message(user_message, conversation)
 
-    if response is None:
-        response = ""
+        if response is None:
+            response = ""
 
-    console.print("\nModel response:", style="#23d18b")
+        console.print("\nModel response:", style="#23d18b")
 
-    console.print(Markdown(response))
+        console.print(Markdown(response))
 
-    print()
+        print()
+
+if __name__ == "__main__":
+    main()
