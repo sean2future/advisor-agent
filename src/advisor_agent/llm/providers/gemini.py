@@ -1,6 +1,6 @@
 import json
 from google import genai
-from google.genai.types import Interaction
+from google.genai.interactions import Interaction
 
 from ..config import MODEL, load_system_instruction
 from ..tools import TOOL_SPECS, run_function
@@ -43,4 +43,4 @@ def send_message(user_message: str, conversation: dict):
         )
 
     conversation["last_interaction_id"] = interaction.id
-    return interaction
+    return interaction.output_text

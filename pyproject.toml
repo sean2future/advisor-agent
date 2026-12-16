@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name = "restaurant-advisor"
+name = "advisor-agent"
 version = "0.1.0"
 description = "AI-powered restaurant business advisor"
 requires-python = ">=3.12"

@@ -18,7 +18,12 @@ def main():
 
         user_message = input()
 
-        response = send_message(user_message, conversation)
+        try:
+            response = send_message(user_message, conversation)
+        except Exception as e:
+            print(f"\n[ERROR] Failed to contact the LLM: {e}")
+            print("Your conversation is still available. Try again.")
+            continue
 
         if response is None:
             response = ""
